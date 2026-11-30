@@ -7,8 +7,8 @@ news:
 card:
   size: 1080
   strip_color: "#C62828"
-  accent_color: "#FFD600"
-  text_color: "#FFFFFF"
+  accent_color: "#DD2C00"
+  text_color: "#B71C1C"
   logo: "assets/logo.png"
   footer_text: "newsversebd.gt.tc"
 
