@@ -1,0 +1,33 @@
+# ---- Apnar news portal ----
+news:
+  site_name: "আপনার নিউজ"
+  site_url: "https://newsversebd.gt.tc"
+  feed_url: "https://newsversebd.gt.tc/feed"   # WordPress hole eta-i thik. onno hole RSS link din
+  max_per_run: 3          # ek bare sorbocho koyta notun news post hobe
+
+# ---- Photo card (Strip Style) ----
+card:
+  size: 1080              # 1080 = square card
+  strip_color: "#C62828"  # strip er rong
+  accent_color: "#FFD600" # strip er upor er lekha/line er rong
+  text_color: "#FFFFFF"
+  logo: "assets/logo.png" # apnar logo (optional, na thakle faka rakhun)
+  footer_text: "newsversebd.gt.tc"
+
+# Protita page e koyta card post er por ekta link-share hobe (random 5 ba 6)
+link_share_every: [5, 6]
+
+# ---- Facebook Pages (3-4 ta) ----
+pages:
+  - name: "Page One"
+    page_id: "111111111111111"
+    token_env: "FB_TOKEN_1"
+  - name: "Page Two"
+    page_id: "222222222222222"
+    token_env: "FB_TOKEN_2"
+  - name: "Page Three"
+    page_id: "333333333333333"
+    token_env: "FB_TOKEN_3"
+  # - name: "Page Four"
+  #   page_id: "444444444444444"
+  #   token_env: "FB_TOKEN_4"
