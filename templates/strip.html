@@ -1,28 +1,58 @@
 <!doctype html>
 <html><head><meta charset="utf-8">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800&family=Noto+Sans+Bengali:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{width:{{size}}px;height:{{size}}px;position:relative;overflow:hidden;background:#000;
+body{width:1080px;height:1080px;position:relative;overflow:hidden;background:#fff;
   font-family:'Noto Sans Bengali','Hind Siliguri','Noto Sans',sans-serif}
-.photo{position:absolute;inset:0;background:url('{{image}}') center/cover no-repeat}
-.shade{position:absolute;left:0;right:0;bottom:0;height:60%;background:linear-gradient(to top,rgba(0,0,0,.7),transparent)}
-.logo{position:absolute;top:40px;left:40px;height:100px}
-.strip{position:absolute;left:0;right:0;bottom:90px;background:{{strip_color}};
-  border-top:8px solid {{accent_color}};padding:34px 48px;min-height:200px;display:flex;align-items:center}
-.title{color:{{text_color}};font-weight:800;line-height:1.4;font-size:66px;width:100%}
-.footer{position:absolute;left:0;right:0;bottom:0;height:90px;background:#111;color:#fff;
-  display:flex;justify-content:space-between;align-items:center;padding:0 48px;font-size:30px;font-weight:600}
-.footer .site{color:{{accent_color}}}
+.photo{position:absolute;left:0;top:0;width:1080px;height:520px;background:url('{{image}}') center/cover no-repeat}
+.date{position:absolute;right:40px;top:42px;color:#fff;font:700 24px 'Inter',Arial,sans-serif;
+  text-shadow:0 1px 4px rgba(0,0,0,.4)}
+.tri{position:absolute;left:0;top:520px;width:76px;height:40px;background:{{accent_color}};
+  clip-path:polygon(0 0,38px 0,76px 40px,0 40px)}
+.site{position:absolute;left:78px;top:526px;width:385px;height:40px;display:flex;align-items:center;
+  justify-content:center;font:700 20px 'Inter',Arial,sans-serif;color:#222}
+.sep{position:absolute;top:520px;width:2px;height:40px;background:#cfd3d8}
+.s1{left:462px}.s2{left:809px}
+.social{position:absolute;left:830px;top:527px;display:flex;gap:9px}
+.social svg{width:28px;height:28px;display:block}
+.badge{position:absolute;left:468px;top:488px;width:144px;height:144px;border-radius:50%;background:#fff;
+  border:6px solid #d5d9df;display:flex;align-items:center;justify-content:center}
+.badge span{font:800 15px/1 'Inter',Arial,sans-serif;color:#111;letter-spacing:-.3px}
+.badge b{color:#d32f2f}
+.headline{position:absolute;left:0;top:646px;width:1080px;padding:0 70px;text-align:center}
+.title{color:{{text_color}};font-weight:800;font-size:60px;line-height:1.4}
+.rule{position:absolute;left:340px;top:939px;width:400px;height:2px;background:#111}
+.note{position:absolute;left:0;top:963px;width:1080px;text-align:center;font-weight:800;font-size:32px;
+  line-height:1.4;color:#111}
 </style></head><body>
-<div class="photo"></div><div class="shade"></div>
-{{logo_html}}
-<div class="strip"><div class="title" id="t">{{title}}</div></div>
-<div class="footer"><span class="site">{{footer_text}}</span><span>{{date}}</span></div>
+<div class="photo"></div>
+<div class="date" id="d"></div>
+<div class="tri"></div>
+<div class="site">{{footer_text}}</div>
+<div class="sep s1"></div><div class="sep s2"></div>
+<div class="social">
+  <svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="14" fill="#3B5998"/><path d="M15.2 22v-7h2.4l.4-2.8h-2.8v-1.8c0-.8.3-1.3 1.4-1.3H18V6.6c-.3 0-1.1-.1-2.1-.1-2.1 0-3.5 1.3-3.5 3.6v2.1H10V15h2.4v7z" fill="#fff"/></svg>
+  <svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="14" fill="#E62117"/><rect x="6.5" y="9" width="15" height="10" rx="3" fill="#fff"/><path d="M12.5 11.6v4.8l4.2-2.4z" fill="#E62117"/></svg>
+  <svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="14" fill="#000"/><path d="M8.5 8.5l11 11" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><path d="M19.5 8.5l-11 11" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/></svg>
+  <svg viewBox="0 0 28 28"><defs><linearGradient id="ig" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#F9CE34"/><stop offset=".5" stop-color="#EE2A7B"/><stop offset="1" stop-color="#6228D7"/></linearGradient></defs><circle cx="14" cy="14" r="14" fill="url(#ig)"/><rect x="8" y="8" width="12" height="12" rx="3.8" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="14" cy="14" r="2.9" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="17.7" cy="10.3" r=".9" fill="#fff"/></svg>
+  <svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="14" fill="#000"/><path d="M15 8v8.2a2.6 2.6 0 1 1-2.2-2.6" fill="none" stroke="#fff" stroke-width="2"/><path d="M15 8c.3 2 1.6 3.2 3.6 3.4" fill="none" stroke="#fff" stroke-width="2"/></svg>
+  <svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="14" fill="#0A66C2"/><rect x="8" y="12" width="2.6" height="8" fill="#fff"/><circle cx="9.3" cy="9.3" r="1.5" fill="#fff"/><path d="M13 12h2.5v1.2c.5-.9 1.4-1.4 2.6-1.4 2.2 0 2.9 1.4 2.9 3.4V20h-2.6v-4.2c0-1-.3-1.7-1.3-1.7s-1.5.7-1.5 1.7V20H13z" fill="#fff"/></svg>
+</div>
+<div class="badge"><span>NewsVerse <b>BD</b></span></div>
+<div class="headline"><div class="title" id="t">{{title}}</div></div>
+<div class="rule"></div>
+<div class="note">বিস্তারিত কমেন্টে</div>
 <script>
+(function(){
+  var M=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  var p=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Dhaka",day:"numeric",month:"numeric",year:"numeric"}).formatToParts(new Date());
+  var g=function(t){return p.find(function(x){return x.type===t}).value};
+  document.getElementById("d").textContent=g("day")+" "+M[parseInt(g("month"),10)-1]+" "+g("year");
+})();
 function fit(){
-  const t=document.getElementById('t'); let s=66; const maxH={{max_title_h}};
-  while(t.scrollHeight>maxH && s>30){s-=2;t.style.fontSize=s+'px'}
+  var t=document.getElementById('t'), s=60, maxH=275;
+  while(t.offsetHeight>maxH && s>30){s-=2;t.style.fontSize=s+'px'}
 }
 </script>
 </body></html>
