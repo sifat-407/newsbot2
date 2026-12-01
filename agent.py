@@ -219,7 +219,7 @@ def make_story(card_path, title, page_name, page_id):
     logo = _logo_uri()
     avatar = f'<img src="{logo}" alt="">' if logo else ""
     page_html = f"""<!doctype html><html><head><meta charset="utf-8">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@700&family=Hind+Siliguri:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@700&family=Noto+Sans+Bengali:wght@500;700&display=swap" rel="stylesheet">
 <style>
 *{{margin:0;padding:0;box-sizing:border-box}}
 body{{width:1080px;height:1920px;overflow:hidden;display:flex;align-items:center;justify-content:center;
@@ -230,7 +230,7 @@ body{{width:1080px;height:1920px;overflow:hidden;display:flex;align-items:center
   justify-content:center;overflow:hidden;flex:none}}
 .av img{{width:78px;display:block}}
 .name{{font:700 40px 'Inter',Arial,sans-serif;color:#111}}
-.cap{{padding:10px 32px 26px;font-family:'Hind Siliguri','Noto Sans Bengali',sans-serif;font-weight:500;font-size:40px;
+.cap{{padding:10px 32px 26px;font-family:'Noto Sans Bengali','Noto Sans',sans-serif;font-weight:500;font-size:40px;
   line-height:1.45;color:#1c1e21;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}}
 .img{{width:820px;height:820px;display:block}}
 </style></head><body>
