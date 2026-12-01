@@ -202,6 +202,31 @@ def share_link(page, item):
     return fb(f"{page['page_id']}/feed", data={"message": item["title"], "link": item["link"], "access_token": token_for(page)})
 
 
+def make_story(card_path):
+    """Square card ke 1080x1920 story te: pichone jhapsha (blur) background, majhkhane card."""
+    uri = "data:image/jpeg;base64," + base64.b64encode(open(card_path, "rb").read()).decode()
+    page_html = (
+        '<html><body style="margin:0;width:1080px;height:1920px;position:relative;overflow:hidden;background:#111">'
+        f'<div style="position:absolute;left:-60px;top:-60px;right:-60px;bottom:-60px;background:url({uri}) center/cover;'
+        'filter:blur(45px) brightness(.55)"></div>'
+        f'<img src="{uri}" style="position:absolute;left:0;top:420px;width:1080px;height:1080px;display:block">'
+        '</body></html>')
+    out = card_path.replace(".jpg", "_story.jpg")
+    pg = BR.browser().new_page(viewport={"width": 1080, "height": 1920})
+    pg.set_content(page_html, wait_until="load")
+    pg.screenshot(path=out, type="jpeg", quality=92)
+    pg.close()
+    return out
+
+
+def post_story(page, story_path):
+    """Facebook Page Photo Story: age unpublished photo upload, tarpor photo_stories e publish."""
+    tok = token_for(page)
+    with open(story_path, "rb") as f:
+        j = fb(f"{page['page_id']}/photos", data={"published": "false", "access_token": tok}, files={"source": f})
+    return fb(f"{page['page_id']}/photo_stories", data={"photo_id": j["id"], "access_token": tok})
+
+
 # ---------- main ----------
 def _main():
     st = load_state()
@@ -223,7 +248,7 @@ def _main():
     st["seen"] += [i["link"] for i in skipped]
     for item in new:
         print(f"\nNEWS: {item['title']}")
-        card_path, ok = None, 0
+        card_path, story_path, ok = None, None, 0
         for page in CFG["pages"]:
             ps = st["pages"].setdefault(page["page_id"], {"count": 0, "target": random.choice(CFG["link_share_every"])})
             try:
@@ -245,6 +270,17 @@ def _main():
                         pid = post_card(page, item, card_path)
                         print(f"  OK {page['name']}: card post {pid}")
                     ps["count"] += 1
+                    if CFG.get("story", True):  # story te-o post
+                        try:
+                            if not story_path:
+                                story_path = make_story(card_path)
+                            if DRY_RUN:
+                                print(f"  [DRY] {page['name']}: STORY -> {story_path}")
+                            else:
+                                post_story(page, story_path)
+                                print(f"  OK {page['name']}: story")
+                        except Exception as e:
+                            print(f"  (story fail: {e})", file=sys.stderr)
                 ok += 1
             except Exception as e:
                 print(f"  FAILED {page['name']}: {e}", file=sys.stderr)
