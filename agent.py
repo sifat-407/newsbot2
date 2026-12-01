@@ -202,18 +202,47 @@ def share_link(page, item):
     return fb(f"{page['page_id']}/feed", data={"message": item["title"], "link": item["link"], "access_token": token_for(page)})
 
 
-def make_story(card_path):
-    """Square card ke 1080x1920 story te: pichone jhapsha (blur) background, majhkhane card."""
+def _logo_uri():
+    """Page avatar er jonno strip.html er bhitor theke logo ta ney."""
+    try:
+        t = open(os.path.join(ROOT, "templates", "strip.html"), encoding="utf-8").read()
+        m = re.search(r'class="badge"><img[^>]*src="([^"]+)"', t)
+        return m.group(1) if m else ""
+    except Exception:
+        return ""
+
+
+def make_story(card_path, title, page_name, page_id):
+    """Facebook er 'Share to Story' er moto dekhte 1080x1920 story: lal gradient, majhkhane shada post card
+    (page naam + logo, news title, card chobi)."""
     uri = "data:image/jpeg;base64," + base64.b64encode(open(card_path, "rb").read()).decode()
-    page_html = (
-        '<html><body style="margin:0;width:1080px;height:1920px;position:relative;overflow:hidden;background:#111">'
-        f'<div style="position:absolute;left:-60px;top:-60px;right:-60px;bottom:-60px;background:url({uri}) center/cover;'
-        'filter:blur(45px) brightness(.55)"></div>'
-        f'<img src="{uri}" style="position:absolute;left:0;top:420px;width:1080px;height:1080px;display:block">'
-        '</body></html>')
-    out = card_path.replace(".jpg", "_story.jpg")
+    logo = _logo_uri()
+    avatar = f'<img src="{logo}" alt="">' if logo else ""
+    page_html = f"""<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@700&family=Hind+Siliguri:wght@500;700&display=swap" rel="stylesheet">
+<style>
+*{{margin:0;padding:0;box-sizing:border-box}}
+body{{width:1080px;height:1920px;overflow:hidden;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(180deg,#5f3536 0%,#7a4142 10%,#a24e50 30%,#b14545 65%,#bd3e41 100%)}}
+.card{{width:820px;background:#fff;border-radius:34px;overflow:hidden;box-shadow:0 16px 44px rgba(0,0,0,.28)}}
+.head{{display:flex;align-items:center;gap:22px;padding:28px 32px 4px}}
+.av{{width:96px;height:96px;border-radius:50%;border:2px solid #e3e5e8;background:#fff;display:flex;align-items:center;
+  justify-content:center;overflow:hidden;flex:none}}
+.av img{{width:78px;display:block}}
+.name{{font:700 40px 'Inter',Arial,sans-serif;color:#111}}
+.cap{{padding:10px 32px 26px;font-family:'Hind Siliguri','Noto Sans Bengali',sans-serif;font-weight:500;font-size:40px;
+  line-height:1.45;color:#1c1e21;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}}
+.img{{width:820px;height:820px;display:block}}
+</style></head><body>
+<div class="card">
+  <div class="head"><div class="av">{avatar}</div><div class="name">{html.escape(page_name)}</div></div>
+  <div class="cap">{html.escape(title)}</div>
+  <img class="img" src="{uri}" alt="">
+</div></body></html>"""
+    out = card_path.replace(".jpg", f"_story_{page_id}.jpg")
     pg = BR.browser().new_page(viewport={"width": 1080, "height": 1920})
-    pg.set_content(page_html, wait_until="load")
+    pg.set_content(page_html, wait_until="networkidle")
+    pg.evaluate("document.fonts.ready.then(()=>true)")
     pg.screenshot(path=out, type="jpeg", quality=92)
     pg.close()
     return out
@@ -272,8 +301,7 @@ def _main():
                     ps["count"] += 1
                     if CFG.get("story", True):  # story te-o post
                         try:
-                            if not story_path:
-                                story_path = make_story(card_path)
+                            story_path = make_story(card_path, item["title"], page["name"], page["page_id"])
                             if DRY_RUN:
                                 print(f"  [DRY] {page['name']}: STORY -> {story_path}")
                             else:
