@@ -18,3 +18,17 @@ pages:
   - name: "NewsVerse BD"
     page_id: "1196101976916676"
     token_env: "FB_TOKEN_1"
+
+# Ei shobdo gulo post/card/story te thakle majhkhane '/' boshe jabe (nijer moto edit korun)
+sensitive_words:
+  - "হত্যা"
+  - "খুন"
+  - "ধর্ষণ"
+  - "আত্মহত্যা"
+  - "লাশ"
+  - "গুলি"
+  - "বোমা"
+  - "জঙ্গি"
+  - "kill"
+  - "murder"
+  - "rape"
