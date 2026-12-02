@@ -1,7 +1,7 @@
 """News -> Photo card (Strip Style) -> Facebook pages. 100% free.
 Notun news paile: card baniye post (caption = title), comment e link.
 Prottek page e 5/6 ta card er por ekta link-share (caption e link thakbe na)."""
-import os, re, io, json, sys, html, base64, random, subprocess, datetime
+import os, re, io, json, sys, html, base64, random, subprocess, datetime, unicodedata
 import requests, yaml, feedparser
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -262,6 +262,38 @@ def post_story(page, story_path):
     return fb(f"{page['page_id']}/photo_stories", data={"photo_id": j["id"], "access_token": tok})
 
 
+# ---------- sensitive word filter ----------
+def _clusters(word):
+    """Bangla/English shobdo ke akkhor-gucchho (grapheme) e bhag kore, jeno juktakkhor bhenge na jay."""
+    out = []
+    for ch in word:
+        if out and (unicodedata.category(ch) in ("Mn", "Mc") or out[-1][-1] in "\u09cd\u200c\u200d" or ch in "\u200c\u200d"):
+            out[-1] += ch
+        else:
+            out.append(ch)
+    return out
+
+
+def _split_mid(found):
+    cl = _clusters(found)
+    if len(cl) < 2:
+        return found
+    mid = max(1, len(cl) // 2)
+    return "".join(cl[:mid]) + "/" + "".join(cl[mid:])
+
+
+def censor(text):
+    """config er sensitive_words er prottek shobder majhkhane '/' boshay. Jemon: হত্যা -> হ/ত্যা
+    Ek jaygay ekbar-i bhange (lomba shobdo age match hoy)."""
+    words = CFG.get("sensitive_words") or []
+    if not words or not text:
+        return text
+    text = unicodedata.normalize("NFC", text)
+    clean = {unicodedata.normalize("NFC", str(w)).strip() for w in words if str(w).strip()}
+    parts = [(r"\b" if w.isascii() else "") + re.escape(w) for w in sorted(clean, key=len, reverse=True)]
+    return re.sub("|".join(parts), lambda m: _split_mid(m.group(0)), text, flags=re.IGNORECASE)
+
+
 # ---------- main ----------
 def _main():
     st = load_state()
@@ -282,6 +314,7 @@ def _main():
     skipped, new = new[:-CFG["news"]["max_per_run"]], new[-CFG["news"]["max_per_run"]:]
     st["seen"] += [i["link"] for i in skipped]
     for item in new:
+        item = dict(item, title=censor(item["title"]))  # sensitive shobde '/' boshano (link bodlay na)
         print(f"\nNEWS: {item['title']}")
         card_path, story_path, ok = None, None, 0
         for page in CFG["pages"]:
