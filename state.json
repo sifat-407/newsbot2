@@ -138,12 +138,13 @@
     "https://newsversebd.gt.tc/get-news/648",
     "https://newsversebd.gt.tc/get-news/649",
     "https://newsversebd.gt.tc/get-news/652",
-    "https://newsversebd.gt.tc/get-news/651"
+    "https://newsversebd.gt.tc/get-news/651",
+    "https://newsversebd.gt.tc/get-news/653"
   ],
   "pages": {
     "1196101976916676": {
-      "count": 6,
-      "target": 6
+      "count": 0,
+      "target": 5
     }
   }
 }
